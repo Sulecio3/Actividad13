@@ -34,6 +34,11 @@ def add_subject():
         #Se evalua y si el Id no se encuentra en el diccionario saldra un mensaje indicandolo
         print("Estudiante no encontrado.")
         return
+
+    #Verificamos si el subdiccionario "cursos" existe, si no lo creamos vacio
+    if "cursos" not in students[idStu]:
+        students[idStu]["cursos"] = {}
+
     #Si se encontro el ID pedira el nombre del curso
     subject = input("Ingrese el nombre del curso: ")
     try:
@@ -92,12 +97,16 @@ def calculate_averages():
     if not subject: #Se evalua la variable para ver si hay cursos, en dado caso no, saldrá un mensaje por eso
         print("El estudiante no tiene cursos.")
         return
-    sum = 0 #Se crea una variable que servira mas tarde
-    for sub in subject:#Ciclo que recorre el diccionario en el apartado de curslos
-        sum += subject[sub]#Sumara las notas de los cursos
-    avarage = sum / len(subject) #Sacara el promedio con el valor de la variable sum y el largo de la variable subject
-    #Se imprime el promedio de sus notas
-    print(f"Promedio de notas: {avarage}")
+    try:
+        sum = 0 #Se crea una variable que servira mas tarde
+        for sub in subject:#Ciclo que recorre el diccionario en el apartado de curslos
+            sum += subject[sub]#Sumara las notas de los cursos
+        avarage = sum / len(subject) #Sacara el promedio con el valor de la variable sum y el largo de la variable subject
+        #Se imprime el promedio de sus notas
+        print(f"Promedio de notas: {avarage}")
+    except ZeroDivisionError:
+        # En caso de que no haya cursos, se evita una división por cero
+        print("No se puede calcular el promedio porque no hay cursos registrados.")
   except Exception as e:
       # Si se detecta un error inesperado saldra un mensaje
       print(f"Ocurrio un error al calcular el promedio: {e}")
@@ -133,14 +142,13 @@ def show_all():
         return
     for idStu, stu in students.items(): #Recorre el diccionario con la clave
         #Imprime los datos encontrados del diccionario
-        print(f"\n🔹 ID: {idStu}")
-        print(f"   Nombre: {stu['nombre']}")
-        print(f"   Carrera: {stu['carrera']}")
+        print(f"\nID: {idStu}")
+        print(f"Nombre: {stu['nombre']}")
+        print(f"Carrera: {stu['carrera']}")
         if stu["cursos"]:#Se hace un validacion para ver si hay cursos disponibles o no
             #Se imprimen los cursos que estan en el diccionario
             print("   Cursos:")
-            for subject, note in stu[
-                "cursos"].items():  # En dado caso tenga cursos se recorrera con un ciclo la parte del diccionario
+            for subject, note in stu["cursos"].items():  # En dado caso tenga cursos se recorrera con un ciclo la parte del diccionario
                 print(f"Materia = {subject}, nota = {note}")  # Mostrara los cursos encontrados al recorrer el diccionario
         else:
             #En dado caso la validacion tire que no encontro cursos en el diccionario saldra un mensaje indicandolo
