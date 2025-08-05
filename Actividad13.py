@@ -146,3 +146,40 @@ def show_all():
             #En dado caso la validacion tire que no encontro cursos en el diccionario saldra un mensaje indicandolo
             print("No tiene cursos registrados.")
 
+
+#Se crea el menu principal con todas sus opciones
+while True:
+    try:#Este try estrara por si se cometen errores al ingresar las opciones, para que no se pare el programa
+        #Se mostrara todas las opciones del menu
+        print("\n---Menu de gestion academica---")
+        print("1. Agregar estudiante")
+        print("2. Agregar curso con nota")
+        print("3. Consultar estudiante")
+        print("4. Calcular promedio")
+        print("5. Verificar si aprueba")
+        print("6. Mostrar todos los estudiantes")
+        print("7. Salir")
+        #Se le pedira al usuario que seleccione un opcion
+        option = int(input("Seleccione una opcion: "))
+        match option:#Aqui estaran todas las opciones y dependiendo que seleccione el usuario se llamara a la funcion pertinente
+            case 1:
+                add_student()#Selecciono agregar estudiante, se llama a la funcion de agregar estudiante
+            case 2:
+                add_subject()#Selecciono agregar curso, se llama a la funcion de agregar curso
+            case 3:
+                consult_students()#Selecciono consultar estudiante se llama a la funcion consultar estudiante
+            case 4:
+                calculate_averages()#Selecciono consultar promedios, se llama a la funcion consultar promedios
+            case 5:
+                verify_approval()#Selecciono verificar si aprobo, se llama a la funcion de verificar si aprobo
+            case 6:
+                show_all()#Selecciono mostrar estudiantes, se llama a la funcion mostrar estudiantes
+            case 7:
+               print("Saliendo del programa") #Decidio salir del pograma asi que se le pondra un mensaje indicandole eso
+               break
+            case _:
+                print("Opcion no valida, intentelo de nuevo") #En dado caso ingrese una opcion que no este en el menu
+    except ValueError:#Aqui le indicara al usuario que tiene que escribir un numero
+        print("Debe ingresar un numero.")
+    except Exception as e:#Aqui saldra un mensaje en dado caso haya un error inesperado
+        print(f"Error inesperado: {e}")
